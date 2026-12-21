@@ -77,7 +77,7 @@ const PUSH = 12;
 const alphas = Array.from(
     { length: 9 },
     (_, i) =>
-        `rgba(255, 255, 255, ${(0.13 + ((0.4 - 0.13) * i) / 8).toFixed(3)})`,
+        `rgba(232, 227, 227, ${(0.13 + ((0.4 - 0.13) * i) / 8).toFixed(3)})`,
 );
 let pts = [];
 let offs = new Float32Array(0);
