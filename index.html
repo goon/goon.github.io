@@ -12,19 +12,11 @@
         />
         <style>
             :root {
-                --bg: #151515;
-                --panel: #1c1c1c;
-                --text: #c7c3c3;
-                --bright: #e8e3e3;
-                --mid: #9d9a9a;
-                --dim: #888584;
-                --faint: #747271;
-                --desc: #aca9a9;
+                --bg: #101010;
+                --panel: #151515;
+                --text: #e8e3e3;
+                --muted: rgba(232, 227, 227, 0.62);
                 --border: #424242;
-                --border-soft: #282828;
-                --border-title: #333333;
-                --dot-border: #4f4f4f;
-                --dot-1: #565656;
                 --dot-mask: radial-gradient(
                     ellipse at center,
                     black 25%,
@@ -119,7 +111,7 @@
                 background: conic-gradient(
                     from var(--angle, 0deg),
                     transparent 0deg,
-                    var(--bright) 45deg,
+                    var(--text) 45deg,
                     transparent 90deg
                 );
                 -webkit-mask:
@@ -139,8 +131,8 @@
                 align-items: center;
                 gap: 0.5rem;
                 padding: 0.65rem 1rem;
-                border-bottom: 1px solid var(--border-title);
-                color: var(--dim);
+                border-bottom: 1px solid var(--border);
+                color: var(--muted);
                 font-size: 0.8rem;
             }
 
@@ -153,7 +145,7 @@
             }
 
             .titlebar .t:hover {
-                color: var(--bright);
+                color: var(--text);
                 text-decoration: underline;
             }
 
@@ -167,15 +159,15 @@
             .dot {
                 width: 10px;
                 height: 10px;
-                border: 1px solid var(--dot-border);
+                border: 1px solid var(--border);
             }
 
             .d1 {
-                background: var(--dot-1);
+                background: var(--border);
             }
 
             .d2 {
-                background: var(--dim);
+                background: var(--muted);
             }
 
             .d3 {
@@ -183,7 +175,7 @@
             }
 
             .dot:hover {
-                background: var(--bright);
+                background: var(--text);
             }
 
             .body {
@@ -191,22 +183,22 @@
             }
 
             a:focus-visible {
-                outline: 2px solid var(--bright);
+                outline: 2px solid var(--text);
                 outline-offset: 3px;
             }
 
             ::selection {
-                background: var(--bright);
+                background: var(--text);
                 color: var(--bg);
             }
 
             .prompt {
-                color: var(--dim);
+                color: var(--muted);
                 font-size: 0.9rem;
             }
 
             .u {
-                color: var(--bright);
+                color: var(--text);
                 font-weight: 700;
             }
 
@@ -214,7 +206,7 @@
                 display: inline-block;
                 font-size: clamp(2.4rem, 10vw, 4rem);
                 line-height: 1.1;
-                color: var(--bright);
+                color: var(--text);
                 text-shadow: 0 0 12px rgba(232, 227, 227, 0.28);
                 letter-spacing: -0.02em;
             }
@@ -224,7 +216,7 @@
                 width: 0.55em;
                 height: 1em;
                 margin-left: 0.15em;
-                background: var(--bright);
+                background: var(--text);
                 vertical-align: -0.12em;
                 animation: blink 1.06s steps(1) infinite;
             }
@@ -236,17 +228,17 @@
             }
 
             [data-bio] {
-                color: var(--mid);
+                color: var(--muted);
                 margin: 0.9rem 0 2.2rem;
             }
 
             [data-bio] strong {
-                color: var(--bright);
+                color: var(--text);
             }
 
             [data-bio]::before {
                 content: "> ";
-                color: var(--faint);
+                color: var(--muted);
             }
 
             h2 {
@@ -254,7 +246,7 @@
                 font-weight: 400;
                 letter-spacing: 0.28em;
                 text-transform: uppercase;
-                color: var(--dim);
+                color: var(--muted);
                 margin-bottom: 0.4rem;
             }
 
@@ -266,13 +258,13 @@
 
             .entry {
                 counter-increment: proj;
-                border-top: 1px solid var(--border-soft);
+                border-top: 1px solid var(--border);
                 padding: 1.5rem 0.1rem 1.6rem;
             }
 
             .entry:hover .entry-head::before,
             .entry:focus-within .entry-head::before {
-                color: var(--bright);
+                color: var(--text);
             }
 
             .entry-head {
@@ -284,13 +276,13 @@
 
             .entry-head::before {
                 content: "[" counter(proj, decimal-leading-zero) "]";
-                color: var(--dim);
+                color: var(--muted);
                 font-size: 0.78rem;
                 flex: none;
             }
 
             .p-name {
-                color: var(--bright);
+                color: var(--text);
                 font-weight: 700;
                 font-size: 1.22rem;
                 text-decoration: none;
@@ -311,7 +303,7 @@
             }
 
             .p-desc {
-                color: var(--desc);
+                color: var(--muted);
                 line-height: 1.55;
                 margin-top: 0.6rem;
             }
@@ -329,7 +321,7 @@
                 font-size: 0.65rem;
                 letter-spacing: 0.14em;
                 text-transform: uppercase;
-                color: var(--mid);
+                color: var(--muted);
                 border: 1px solid var(--border);
                 padding: 0.32rem 0.55rem;
             }
