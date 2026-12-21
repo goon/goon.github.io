@@ -13,7 +13,7 @@ const PROJECTS = [
     },
     {
         name: "ruhe",
-        desc: "one morphing surface, a whole shell.",
+        desc: "a wayland desktop suite.",
         url: "https://github.com/goon/ruhe",
         tags: ["rust", "wayland"],
     },
